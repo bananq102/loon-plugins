@@ -13,8 +13,8 @@
 var PREFIX = 'missav_loon_';
 var REPORT_PATH = '/__missav_loon_report';
 // 版本:改動時同步更新。插件 #!date 要寫同一個 BUILD + VERSION(測試有漂移守衛)
-var VERSION = 'v3.4';
-var BUILD = '2026-12-25 15:15';
+var VERSION = 'v3.5';
+var BUILD = '2026-12-25 15:38';
 var STAMP = VERSION + ' (' + BUILD + ')';   // 例如 v3.1 (2026-10-22 19:20)
 var TTL = 6 * 24 * 3600 * 1000;      // Cookie 最長保存 6 日
 var RETRY_GAP = 10 * 60 * 1000;      // 登入失敗後冷卻 10 分鐘
@@ -320,7 +320,7 @@ function buildInjectedJs() {
     // 登入成功:清走節流,令 reload 之後即刻再 check,睇登入狀態有冇真係變
     + 'try{localStorage.removeItem(K)}catch(e){}'
     + 'location.reload();}})'
-    + '}).catch(function(e){rep("ev=err&m="+encodeURIComponent(san(String(e))))})'
+    + '}).catch(function(e){var m=String(e);rep((/AbortError|Load failed|NetworkError|cancel/i.test(m)?"ev=abort&m=":"ev=err&m=")+encodeURIComponent(san(m)))})'
     + '}catch(e){try{rep("ev=fatal&m="+encodeURIComponent(san(String(e))))}catch(x){}}})();';
   // 注意:要成條字串串好之後才做替換,否則 .split 只會作用於最後一段 literal
   return js.split('__REPORT_PATH__').join(REPORT_PATH);

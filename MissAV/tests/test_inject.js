@@ -42,7 +42,7 @@ async function runInPage(js, pageState) {
         return Promise.resolve({ ok: true, status: 204, text: () => Promise.resolve('') });
       }
       if (pageState.throwOn && url.indexOf(pageState.throwOn) !== -1) {
-        return Promise.reject(new Error('boom ' + url));
+        return Promise.reject(new Error(pageState.throwMsg || ('boom ' + url)));
       }
       if (url.indexOf('/api/actresses/') === 0) {
         return Promise.resolve({ ok: true, json: () => Promise.resolve({ user: pageState.loggedIn ? { id: 1 } : null }) });
@@ -135,6 +135,14 @@ const check = (n, c, e) => (c ? ok : bad).push(n + (c ? '' : ' <<< ' + (e || '')
     check('K reload 後唔會被節流擋', !rep.some(u => /ev=skip/.test(u)), JSON.stringify(rep));
     check('K reload 後回報 user=1', rep.some(u => /ev=check/.test(u) && /user=1/.test(u)), JSON.stringify(rep));
     check('K reload 後唔會再登入', !k.calls.some(c => c.url === '/cn/api/login'), JSON.stringify(k.calls.map(c=>c.url)));
+  }
+
+  // L. v3.5:fetch 被取消(頁面跳轉)→ ev=abort,唔當出錯
+  r = await runInPage(js, { loggedIn: false, loginStatus: 200, throwOn: '/api/actresses/', throwMsg: 'AbortError: The operation was aborted' });
+  {
+    const rep = r.calls.map(c => c.url).filter(u => u.indexOf('/__missav_loon_report') === 0);
+    check('L 取消回報 ev=abort', rep.some(u => /ev=abort/.test(u)), JSON.stringify(rep));
+    check('L 取消唔回報 ev=err', !rep.some(u => /ev=err/.test(u)), JSON.stringify(rep));
   }
 
   // G. 已登入 → 回報 ev=check&user=1,唔登入
