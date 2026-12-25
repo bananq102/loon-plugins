@@ -4,4 +4,4 @@
 
 | 插件 | 說明 | 安裝 |
 |---|---|---|
-| [MissAV 自動登入](MissAV/) | MissAV 自動登入（注入式，過得 Cloudflare），並可捕捉瀏覽器登入 Cookie | `https://raw.githubusercontent.com/bananq102/loon-plugins/main/MissAV/MissAV.plugin` |
+| [MissAV 自動登入](MissAV/) | MissAV 自動登入（注入式，過得 Cloudflare），並可捕捉瀏覽器登入 Cookie | `https://cdn.jsdelivr.net/gh/bananq102/loon-plugins@main/MissAV/MissAV.plugin` |

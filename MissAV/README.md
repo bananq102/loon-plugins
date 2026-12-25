@@ -24,7 +24,7 @@ Loon 官方插件欄位 `#!date` **會原樣顯示**喺插件資訊,所以直接
 ### 安裝
 1. Loon → 配置 → 插件 → 右上 `+` → 貼:
    ```
-   https://raw.githubusercontent.com/bananq102/loon-plugins/main/MissAV/MissAV.plugin
+   https://cdn.jsdelivr.net/gh/bananq102/loon-plugins@main/MissAV/MissAV.plugin
    ```
 2. 打開插件設定,填 Email / 密碼,模式揀 **注入(推薦)**。
 3. 開啟 MITM 並安裝/信任 Loon 憑證(Loon → 設定 → MitM)。
