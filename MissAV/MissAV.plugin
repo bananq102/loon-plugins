@@ -4,7 +4,7 @@
 #!homepage = https://github.com/bananq102/loon-plugins
 #!author = bananq102
 #!loon_version = 3.5.1(983)
-#!date = 2026-12-25 14:34 (v3.3)
+#!date = 2026-12-25 15:05 (v3.3)
 
 [Argument]
 email = input,"",tag=Email,desc=MissAV 登入電郵
@@ -23,4 +23,4 @@ response if ${url} ~= /^https?:\/\/(www\.)?(missav\.(ws|live|ai|fans|media|com)|
 response if ${url} ~= /^https?:\/\/(www\.)?(missav\.(ws|live|ai|fans|media|com)|missav123\.com)\// && ${response.header['Content-Type']} ~= /^text\/html/i then script("https://cdn.jsdelivr.net/gh/bananq102/loon-plugins@main/MissAV/missav.js", {${email}, ${password}, ${mode}, ${notify}, ${title}, ${lang}}) with enable=${enabled}, tag="MissAV注入", timeout=15, requires_body=true, debug=true
 
 [MITM]
-hostname = %APPEND% missav.ws, www.missav.ws, missav.live, www.missav.live, missav.ai, www.missav.ai, missav.fans, www.missav.fans, missav.media, www.missav.media, missav.com, www.missav.com, missav123.com, www.missav123.com
+hostname = missav.ws, www.missav.ws, missav.live, www.missav.live, missav.ai, www.missav.ai, missav.fans, www.missav.fans, missav.media, www.missav.media, missav.com, www.missav.com, missav123.com, www.missav123.com
