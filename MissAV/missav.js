@@ -299,7 +299,7 @@ function captureLogin() {
 function buildInjectedJs() {
   var cred = JSON.stringify({ email: cfg.email, password: cfg.password }).replace(/</g, '\\u003c');
   var js = '(function(){try{'
-    + "var K='missavLoonTs',A='missavLoonAtt',GAP=1800000,R='__REPORT_PATH__?';"
+    + "var K='missavLoonTs',A='missavLoonAtt',GAP=300000,R='__REPORT_PATH__?';"
     + 'function rep(q){try{fetch(R+q,{cache:"no-store"})}catch(e){}}'
     + 'var C=' + cred + ';'
     + 'function san(s){try{s=String(s);if(C.password)s=s.split(C.password).join("<password>");return s.replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+/g,"<email>").slice(0,80)}catch(e){return ""}}'
