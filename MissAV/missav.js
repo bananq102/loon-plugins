@@ -13,8 +13,8 @@
 var PREFIX = 'missav_loon_';
 var REPORT_PATH = '/__missav_loon_report';
 // 版本:改動時同步更新。插件 #!date 要寫同一個 BUILD + VERSION(測試有漂移守衛)
-var VERSION = 'v3.3';
-var BUILD = '2026-12-25 14:34';
+var VERSION = 'v3.4';
+var BUILD = '2026-12-25 15:15';
 var STAMP = VERSION + ' (' + BUILD + ')';   // 例如 v3.1 (2026-10-22 19:20)
 var TTL = 6 * 24 * 3600 * 1000;      // Cookie 最長保存 6 日
 var RETRY_GAP = 10 * 60 * 1000;      // 登入失敗後冷卻 10 分鐘
@@ -303,7 +303,7 @@ function buildInjectedJs() {
     + 'function rep(q){try{fetch(R+q,{cache:"no-store"})}catch(e){}}'
     + 'var C=' + cred + ';'
     + 'function san(s){try{s=String(s);if(C.password)s=s.split(C.password).join("<password>");return s.replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+/g,"<email>").slice(0,80)}catch(e){return ""}}'
-    + 'var last=+(localStorage.getItem(K)||0);if(Date.now()-last<GAP){rep("ev=skip");return;}localStorage.setItem(K,String(Date.now()));'
+    + 'var last=+(localStorage.getItem(K)||0);'
     + 'if(!C.email||!C.password){rep("ev=nocreds");return;}'
     + "fetch('/api/actresses/1016525/view',{credentials:'include',headers:{'Accept':'application/json'}})"
     + '.then(function(r){return r.ok?r.json():null})'
@@ -311,6 +311,7 @@ function buildInjectedJs() {
     + 'if(!d){try{localStorage.removeItem(K)}catch(e){}rep("ev=checkfail&m="+encodeURIComponent("check returned null"));return null;}'
     + 'rep("ev=check&user="+(d.user?"1":"0"));'
     + 'if(d.user){try{sessionStorage.removeItem(A)}catch(e){}return null;}'
+    + "if(Date.now()-last<GAP){rep('ev=skip');return null;}localStorage.setItem(K,String(Date.now()));"
     + "var n=+(sessionStorage.getItem(A)||0);if(n>=2){rep('ev=limit');return null;}sessionStorage.setItem(A,String(n+1));"
     + "return fetch('/cn/api/login',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({email:C.email,password:C.password,remember:true})})"
     + '.then(function(r){return r.text().then(function(t){return{status:r.status,text:t}})})'

@@ -1,10 +1,10 @@
 #!name = MissAV 自動登入
-#!desc = 自動登入 MissAV(注入式,過得 Cloudflare),並可捕捉瀏覽器登入 Cookie · v3.3
+#!desc = 自動登入 MissAV(注入式,過得 Cloudflare),並可捕捉瀏覽器登入 Cookie · v3.4
 #!icon = https://missav.ws/favicon.ico
 #!homepage = https://github.com/bananq102/loon-plugins
 #!author = bananq102
 #!loon_version = 3.5.1(983)
-#!date = 2026-12-25 15:05 (v3.3)
+#!date = 2026-12-25 15:15 (v3.4)
 
 [Argument]
 email = input,"",tag=Email,desc=MissAV 登入電郵

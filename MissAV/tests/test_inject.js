@@ -91,7 +91,7 @@ const check = (n, c, e) => (c ? ok : bad).push(n + (c ? '' : ' <<< ' + (e || '')
   r = await runInPage(js, { loggedIn: false, loginStatus: 200, attemptGuard: 2 });
   check('D 達上限唔再試', !r.calls.some(c => c.url === '/cn/api/login'), JSON.stringify(r.calls));
 
-  // E. 30 分鐘內已檢查過 → 完全唔發請求
+  // E. v3.4:30 分鐘內登入過 → 照 check 登入狀態,但唔再 POST 登入
   {
     const ls = { missavLoonTs: String(Date.now()) };
     let n = 0;
@@ -107,8 +107,8 @@ const check = (n, c, e) => (c ? ok : bad).push(n + (c ? '' : ' <<< ' + (e || '')
     };
     vm.createContext(ctx); vm.runInContext(js, ctx);
     await new Promise(r => setTimeout(r, 60));
-    // 冷卻期內唔可以打 /api/;回報通道(ev=skip)可以
-    check('E 冷卻期內零 API 請求', n === 0, 'api fetch calls=' + n);
+    // 冷卻期內只可以打 check(/api/actresses),唔可以打 /cn/api/login
+    check('E 冷卻期內只 check 唔登入', n === 1, 'api fetch calls=' + n);
   }
 
   // F. 登入成功 → 回報 ev=login&status=200,而且 hint 要遮蔽 email
